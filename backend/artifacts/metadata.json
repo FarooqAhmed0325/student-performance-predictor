@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "trained_at_utc": "2026-10-24T12:39:06+00:00",
+  "model_type": "RandomForestClassifier",
+  "model_name": "random_forest",
+  "hyperparameters": {
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "feature_order": [
+    "study_hours",
+    "attendance_percentage",
+    "quiz_marks"
+  ],
+  "classes": [
+    "At-Risk",
+    "Average",
+    "Excellent"
+  ],
+  "random_state": 42,
+  "test_size": 0.2,
+  "dataset": {
+    "source": "synthetic",
+    "rows": 3000,
+    "class_counts": {
+      "Average": 1534,
+      "Excellent": 778,
+      "At-Risk": 688
+    }
+  },
+  "cross_validation": {
+    "dummy_baseline": {
+      "best_params": {},
+      "cv_f1_macro_mean": 0.2255305405148665,
+      "cv_f1_macro_std": 0.00029783859321386657,
+      "cv_accuracy_mean": 0.5112500000000001
+    },
+    "logistic_regression": {
+      "best_params": {
+        "C": 1.0
+      },
+      "cv_f1_macro_mean": 0.8489693394283275,
+      "cv_f1_macro_std": 0.01740562683402467,
+      "cv_accuracy_mean": 0.8529166666666667
+    },
+    "random_forest": {
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 3
+      },
+      "cv_f1_macro_mean": 0.8499802928969109,
+      "cv_f1_macro_std": 0.013384898328033351,
+      "cv_accuracy_mean": 0.8545833333333333
+    }
+  },
+  "metrics": {
+    "test": {
+      "accuracy": 0.8583333333333333,
+      "precision_macro": 0.8670815295815295,
+      "recall_macro": 0.8417344198203164,
+      "f1_macro": 0.8530748064909556,
+      "precision_weighted": 0.8600309944684943,
+      "recall_weighted": 0.8583333333333333,
+      "f1_weighted": 0.8579094921641506,
+      "per_class": {
+        "At-Risk": {
+          "precision": 0.8412698412698413,
+          "recall": 0.7681159420289855,
+          "f1": 0.803030303030303,
+          "support": 138
+        },
+        "Average": {
+          "precision": 0.8363636363636363,
+          "recall": 0.8990228013029316,
+          "f1": 0.8665620094191523,
+          "support": 307
+        },
+        "Excellent": {
+          "precision": 0.9236111111111112,
+          "recall": 0.8580645161290322,
+          "f1": 0.8896321070234113,
+          "support": 155
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "At-Risk",
+          "Average",
+          "Excellent"
+        ],
+        "matrix": [
+          [
+            106,
+            32,
+            0
+          ],
+          [
+            20,
+            276,
+            11
+          ],
+          [
+            0,
+            22,
+            133
+          ]
+        ]
+      }
+    },
+    "train": {
+      "accuracy": 0.9441666666666667,
+      "f1_macro": 0.9427813661459868
+    },
+    "baseline_test": {
+      "accuracy": 0.5116666666666667,
+      "f1_macro": 0.22565233370084528
+    }
+  },
+  "environment": {
+    "python": "3.13.17",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  },
+  "notes": "Artifacts are Python pickles (joblib). Only load files you produced yourself, and use the same scikit-learn version as recorded above.",
+  "files": {
+    "model.pkl": {
+      "sha256": "9a59047c95f20afab78107c5790655f21069a43260d06a8820e5887203937e6f",
+      "bytes": 1705222
+    },
+    "scaler.pkl": {
+      "sha256": "7beb0e0c3bd17a4547a49127f632ec284fae8e7a19d2f420da4032784befa3e2",
+      "bytes": 494
+    }
+  }
+}

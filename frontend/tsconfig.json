@@ -1,0 +1,12 @@
+{
+  "//": "Used by the test runner (tsx) so .jsx files use React's automatic JSX runtime, like Vite does.",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "noEmit": true
+  },
+  "include": ["src", "tests"]
+}

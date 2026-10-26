@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph client["1. Client tier (Vercel / Netlify)"]
+        direction TB
+        user([User's browser])
+        react["React app<br/>PredictionForm, ResultCard, ErrorAlert"]
+        user --- react
+    end
+
+    subgraph app["2. Application and inference tier (Render)"]
+        direction TB
+        api["FastAPI<br/>POST /predict<br/>(CORS, size and rate limits)"]
+        val["Pydantic validation<br/>422 on bad input"]
+        ml["scaler.pkl then model.pkl<br/>loaded once at startup"]
+        store["PredictionStore<br/>background task"]
+        api --> val --> ml
+        api -.-> store
+    end
+
+    subgraph data["3. Data tier (Neon / Supabase / Render)"]
+        pg[("PostgreSQL<br/>prediction_logs")]
+    end
+
+    react == "JSON over HTTPS" ==> api
+    api == "prediction JSON" ==> react
+    store -- "SQLAlchemy pool" --> pg

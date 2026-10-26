@@ -1,0 +1,9 @@
+# For training, the notebook and the model_training tests.
+# scikit-learn is pinned to the version used to produce backend/artifacts (the backend pins it too).
+scikit-learn==1.9.1
+numpy>=2.0
+pandas>=2.2
+joblib>=1.4
+matplotlib>=3.8
+jupyterlab>=4.0   # only to open the notebook
+pytest>=8.0

@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant R as React
+    participant F as FastAPI
+    participant M as scaler + model
+    participant D as PostgreSQL
+
+    U->>R: fill the form, press "Predict"
+    R->>R: validate input, disable button, show spinner
+    R->>F: POST /predict {study_hours, attendance, quiz_marks}
+    F->>F: rate limit, size limit, CORS, Pydantic validation
+    alt invalid input
+        F-->>R: 422 with per-field messages
+    else valid input
+        F->>M: scaler.transform(2-D array) then model
+        M-->>F: category + probabilities
+        F-->>R: 200 {prediction, confidence, probabilities}
+        R->>U: colour-coded result card
+        F--)D: background task: INSERT INTO prediction_logs
+    end
+    Note over R,F: Server down or unreachable: React shows "Service temporarily unavailable."

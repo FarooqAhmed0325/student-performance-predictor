@@ -1,0 +1,25 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+.e2e-build/
+
+# Notebook scratch output (backend/artifacts/ IS committed: the API needs the trained model)
+model_training/artifacts/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

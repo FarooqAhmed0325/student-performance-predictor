@@ -1,0 +1,23 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Creates the API web service. Create the PostgreSQL database separately (Neon, Supabase or
+# Render Postgres) and paste its connection string into DATABASE_URL in the dashboard.
+services:
+  - type: web
+    name: student-performance-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # --proxy-headers / --forwarded-allow-ips make uvicorn read the real visitor IP from
+    # X-Forwarded-For. Without them every visitor looks like Render's proxy and the per-IP rate
+    # limit would count everybody together. Safe here because Render's proxy is the only way in.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # secret: set it in the Render dashboard, never in git
+      - key: CORS_ORIGINS
+        sync: false # your frontend origin, e.g. https://your-app.vercel.app
+      # Also set PYTHON_VERSION to the 3.13.x release the model was trained with
+      # (see backend/artifacts/metadata.json -> environment.python); check Render's docs for
+      # the exact versions it supports.

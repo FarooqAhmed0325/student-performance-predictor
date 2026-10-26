@@ -1,0 +1,13 @@
+# Runtime dependencies for the API.
+# scikit-learn is PINNED: model.pkl is a pickle and must be loaded with the same
+# scikit-learn version it was trained with (see artifacts/metadata.json).
+# The other libraries use minimum versions; after your first successful install,
+# consider freezing exact versions with `pip freeze > requirements.lock`.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+SQLAlchemy>=2.0,<2.1
+psycopg2-binary>=2.9
+pydantic>=2.7
+scikit-learn==1.9.1
+numpy>=2.0
+joblib>=1.4
